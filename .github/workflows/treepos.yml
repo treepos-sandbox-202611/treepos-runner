@@ -1,0 +1,18 @@
+# The pointer (treepos docs/actions.md): runs treepos's reusable workflow on a merge to the tree
+# and by hand. The pin is the commit of treepos that plans and applies; apply stays off until the
+# plans are trusted.
+name: treepos
+
+on:
+  push:
+    branches: [main]
+    paths: [".treepos/**", ".github/workflows/treepos.yml"]
+  workflow_dispatch: {}
+
+jobs:
+  run:
+    uses: treepos/treepos/.github/workflows/build.yml@65ed2eba074d2ef0c4d7fe691fe3132eeb496074 # PR #3, self-repository action
+    secrets: inherit  # without it, every secret reaches the jobs empty
+    with:
+      environment: treepos  # the environment holding TREEPOS_SANDBOX_TOKEN, deployable from main
+      apply: false          # plan only

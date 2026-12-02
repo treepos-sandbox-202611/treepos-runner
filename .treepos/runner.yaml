@@ -1,0 +1,32 @@
+kind: runner
+version: 0.1.0
+handle: treepos-runner
+spec:
+  tree: "b74fdcfc-0780-47ed-be40-60a1ca8c2665"
+  credential:
+    kind: credential/fine_grained_pat
+    version: 0.1.0
+    spec:
+      account: WillMeagher
+      keys:
+        - from: {kind: runner_secret/environment_secret, version: 0.1.0, spec: {secret: TREEPOS_SANDBOX_TOKEN}}
+  top:
+    kind: organization
+    version: 0.1.0
+    handle: sandbox
+    spec:
+      github: {login: treepos-sandbox-202611, owners: [owner], members: [owner]}
+      break_glass: [owner]
+      people:
+        kind: people
+        version: 0.1.0
+        handle: sandbox-people
+        spec:
+          accounts:
+            - {kind: account, version: 0.1.0, handle: owner, spec: {host: github.com, id: 51809599}}
+      teams:
+        - {kind: team, version: 0.1.0, handle: platform, spec: {github: {name: platform, members: {kind: member_source/list, version: 0.1.0, spec: {members: [owner]}}}}}
+        - {kind: team, version: 0.1.0, handle: devs, spec: {github: {name: devs, parent: platform, members: {kind: member_source/list, version: 0.1.0, spec: {members: [owner]}}}}}
+        - {kind: team, version: 0.1.0, handle: ops, spec: {github: {name: ops, members: {kind: member_source/list, version: 0.1.0, spec: {members: [owner]}}}}}
+      repositories:
+        - {kind: repository, version: 0.1.0, handle: demo, spec: {github: {name: treepos-demo}, config: {kind: repository_config, version: 0.1.0, handle: demo, spec: {github: {topics: [treepos, demo]}}}}}
