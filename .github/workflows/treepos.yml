@@ -1,18 +1,29 @@
-# The pointer (treepos docs/actions.md): runs treepos's reusable workflow on a merge to the tree
-# and by hand. The pin is the commit of treepos that plans and applies; apply stays off until the
-# plans are trusted.
+# The pointer (docs/actions.md), copied into a runner repo as .github/workflows/treepos.yml: when
+# treepos runs, which version, which environment holds the credential's keys, and whether it
+# applies. It calls the repo's own build.yml at the same commit, and `secrets: inherit` hands each
+# job its environment's secrets.
 name: treepos
 
 on:
   push:
     branches: [main]
-    paths: [".treepos/**", ".github/workflows/treepos.yml"]
+    paths: [".treepos/**"]
+  schedule:
+    - cron: "7,37 * * * *"
   workflow_dispatch: {}
+
+permissions:
+  contents: read
 
 jobs:
   run:
-    uses: treepos/treepos/.github/workflows/build.yml@65ed2eba074d2ef0c4d7fe691fe3132eeb496074 # PR #3, self-repository action
-    secrets: inherit  # without it, every secret reaches the jobs empty
+    uses: ./.github/workflows/build.yml # zizmor: ignore[secrets-inherit,self-repository]
+    # A workflow called with ./ comes from this commit, resolved before any job runs, so no
+    # step can change it. The keys' names are the runner file's to choose, so they can't be
+    # listed here; within the repo, inherit passes the environment's secrets too.
+    secrets: inherit
     with:
-      environment: treepos  # the environment holding TREEPOS_SANDBOX_TOKEN, deployable from main
-      apply: false          # plan only
+      version: ef2e1ccf341a28c0ce66c1013dff4786477220c1  # run 06: treepos's main, not a release
+      dependencies-as-of: 2026-12-03T02:25:12Z  # run 06: dependencies as of the run
+      environment: treepos  # the environment holding the credential's keys
+      apply: false          # plan only; true once plans are trusted
