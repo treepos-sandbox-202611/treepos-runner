@@ -23,7 +23,7 @@ jobs:
     # listed here; within the repo, inherit passes the environment's secrets too.
     secrets: inherit
     with:
-      version: ef2e1ccf341a28c0ce66c1013dff4786477220c1  # run 06: treepos's main, not a release
-      dependencies-as-of: 2026-12-03T02:25:12Z  # run 06: dependencies as of the run
+      version: 0.1.0                                 # the treepos release to run
+      dependencies-as-of: 2026-12-03T02:43:06Z        # its dependencies as they stood at that release
       environment: treepos  # the environment holding the credential's keys
-      apply: true           # run 06: plans are trusted
+      apply: true           # the sandbox's plans are trusted (run 06)

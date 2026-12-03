@@ -60,8 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           uv tool install --exclude-newer "$TREEPOS_AS_OF" \
-            --exclude-newer-package treepos=2100-01-01T00:00:00Z \
-            "git+https://github.com/treepos/treepos@$TREEPOS_VERSION"  # run 06: unreleased
+            --exclude-newer-package treepos=2100-01-01T00:00:00Z "treepos==$TREEPOS_VERSION"
           echo "Running $(treepos --version)" | tee -a "$GITHUB_STEP_SUMMARY"
       - id: plan
         env:
@@ -110,8 +109,7 @@ jobs:
         run: |
           set -euo pipefail
           uv tool install --exclude-newer "$TREEPOS_AS_OF" \
-            --exclude-newer-package treepos=2100-01-01T00:00:00Z \
-            "git+https://github.com/treepos/treepos@$TREEPOS_VERSION"  # run 06: unreleased
+            --exclude-newer-package treepos=2100-01-01T00:00:00Z "treepos==$TREEPOS_VERSION"
           echo "Running $(treepos --version)" | tee -a "$GITHUB_STEP_SUMMARY"
       - id: apply
         env:
