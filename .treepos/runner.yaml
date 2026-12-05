@@ -1,32 +1,46 @@
 kind: runner
-version: 0.1.0
 handle: treepos-runner
 spec:
   tree: "b74fdcfc-0780-47ed-be40-60a1ca8c2665"
   credential:
     kind: credential/fine_grained_pat
-    version: 0.1.0
     spec:
       account: WillMeagher
       keys:
-        - from: {kind: runner_secret/environment_secret, version: 0.1.0, spec: {secret: TREEPOS_SANDBOX_TOKEN}}
+        - from: {kind: runner_secret/environment_secret, spec: {secret: TREEPOS_SANDBOX_TOKEN}}
   top:
     kind: organization
-    version: 0.1.0
     handle: sandbox
     spec:
       github: {login: treepos-sandbox-202611, owners: [owner], members: [owner]}
       break_glass: [owner]
       people:
         kind: people
-        version: 0.1.0
         handle: sandbox-people
         spec:
           accounts:
-            - {kind: account, version: 0.1.0, handle: owner, spec: {host: github.com, id: 51809599}}
+            - {kind: account, handle: owner, spec: {host: github.com, id: 51809599}}
       teams:
-        - {kind: team, version: 0.1.0, handle: platform, spec: {github: {name: platform, members: {kind: member_source/list, version: 0.1.0, spec: {members: [owner]}}}}}
-        - {kind: team, version: 0.1.0, handle: devs, spec: {github: {name: devs, parent: platform, members: {kind: member_source/list, version: 0.1.0, spec: {members: [owner]}}}}}
-        - {kind: team, version: 0.1.0, handle: ops, spec: {github: {name: ops, members: {kind: member_source/list, version: 0.1.0, spec: {members: [owner]}}}}}
+        - {kind: team, handle: platform, spec: {github: {name: platform, members: {kind: member_source/list, spec: {members: [owner]}}}}}
+        - {kind: team, handle: devs, spec: {github: {name: devs, parent: platform, members: {kind: member_source/list, spec: {members: [owner]}}}}}
+        - {kind: team, handle: ops, spec: {github: {name: ops, members: {kind: member_source/list, spec: {members: [owner]}}}}}
       repositories:
-        - {kind: repository, version: 0.1.0, handle: demo, spec: {github: {name: treepos-demo}, config: {kind: repository_config, version: 0.1.0, handle: demo, spec: {github: {topics: [treepos, demo]}}}}}
+        - kind: repository
+          handle: demo
+          spec:
+            github: {name: treepos-demo}
+            config:
+              kind: repository_config
+              handle: demo
+              spec:
+                github:
+                  topics: [treepos, demo]
+                  description: A repo the sandbox's tree manages
+                  has_projects: false
+                  allow_merge_commit: false
+                  allow_rebase_merge: false
+                  allow_squash_merge: true
+                  squash_merge_commit_title: PR_TITLE
+                  squash_merge_commit_message: PR_BODY
+                  delete_branch_on_merge: true
+                  allow_update_branch: true
