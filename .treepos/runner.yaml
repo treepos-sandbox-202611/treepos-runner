@@ -26,6 +26,11 @@ spec:
         - {kind: team, handle: ops, spec: {github: {name: ops, members: {kind: member_source/list, spec: {members: [owner]}}}}}
       repositories:
         - kind: repository
+          handle: runner
+          spec:
+            github: {name: treepos-runner}
+            config: {kind: repository_config, handle: runner, spec: {github: {visibility: public}}}
+        - kind: repository
           handle: demo
           spec:
             github: {name: treepos-demo}
