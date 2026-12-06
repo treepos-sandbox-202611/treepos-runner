@@ -12,7 +12,7 @@ spec:
     kind: organization
     handle: sandbox
     spec:
-      github: {login: treepos-sandbox-202611, owners: [owner], members: [owner]}
+      github: {login: treepos-sandbox-202611, owners: [owner], members: [owner], blog: https://github.com/treepos/treepos}
       break_glass: [owner]
       people:
         kind: people
