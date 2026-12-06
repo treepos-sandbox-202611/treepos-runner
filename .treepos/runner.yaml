@@ -12,7 +12,7 @@ spec:
     kind: organization
     handle: sandbox
     spec:
-      github: {login: treepos-sandbox-202611, owners: [owner], members: [owner], blog: https://github.com/treepos/treepos}
+      github: {login: treepos-sandbox-202611, owners: [owner], members: [owner]}
       break_glass: [owner]
       people:
         kind: people
@@ -25,12 +25,6 @@ spec:
         - {kind: team, handle: devs, spec: {github: {name: devs, parent: platform, members: {kind: member_source/list, spec: {members: [owner]}}}}}
         - {kind: team, handle: ops, spec: {github: {name: ops, description: Runs the platform, notification_setting: notifications_disabled, members: {kind: member_source/list, spec: {members: [owner]}}}}}
       repositories:
-        # A private repo with a wiki, which GitHub Free doesn't offer: refused, so never made.
-        - kind: repository
-          handle: wiki-check
-          spec:
-            github: {name: treepos-wiki-check}
-            config: {kind: repository_config, handle: wiki-check, spec: {github: {has_wiki: true}}}
         - kind: repository
           handle: runner
           spec:
