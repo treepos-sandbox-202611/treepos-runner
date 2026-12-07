@@ -49,3 +49,11 @@ spec:
                   squash_merge_commit_message: PR_BODY
                   delete_branch_on_merge: true
                   allow_update_branch: true
+        - kind: repository
+          handle: config
+          spec:
+            github: {name: treepos-config}
+            config:
+              kind: repository_config
+              handle: config
+              spec: {github: {description: Config the sandbox's tree reads through refs}}
