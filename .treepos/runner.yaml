@@ -26,7 +26,7 @@ spec:
         - {kind: team, handle: ops, spec: {github: {name: ops, description: Runs the platform (ref test), notification_setting: notifications_disabled, members: {kind: member_source/list, spec: {members: [owner]}}}}}
         - kind: ref/repo
           handle: qa
-          spec: {repo: treepos-config, path: teams/missing.yaml, at: {kind: revision/branch, spec: {name: main}}}
+          spec: {repo: treepos-config, path: teams/qa.yaml, at: {kind: revision/branch, spec: {name: main}}}
         - kind: ref/repo
           handle: docs
           spec:
@@ -65,4 +65,4 @@ spec:
             config:
               kind: ref/repo
               handle: config
-              spec: {repo: treepos-config, path: .treepos/repo.yaml, at: {kind: revision/branch, spec: {name: main}}}
+              spec: {repo: treepos-config, path: .treepos/missing.yaml, at: {kind: revision/branch, spec: {name: main}}}
