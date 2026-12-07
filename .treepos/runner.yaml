@@ -24,6 +24,15 @@ spec:
         - {kind: team, handle: platform, spec: {github: {name: platform, members: {kind: member_source/list, spec: {members: [owner]}}}}}
         - {kind: team, handle: devs, spec: {github: {name: devs, parent: platform, members: {kind: member_source/list, spec: {members: [owner]}}}}}
         - {kind: team, handle: ops, spec: {github: {name: ops, description: Runs the platform, notification_setting: notifications_disabled, members: {kind: member_source/list, spec: {members: [owner]}}}}}
+        - kind: ref/repo
+          handle: qa
+          spec: {repo: treepos-config, path: teams/qa.yaml, at: {kind: revision/branch, spec: {name: main}}}
+        - kind: ref/repo
+          handle: docs
+          spec:
+            repo: treepos-config
+            path: teams/docs.yaml
+            at: {kind: revision/commit, spec: {sha: 051ffe5d5967f6998eaab6f50e2a695aea9b38ba}}
       repositories:
         - kind: repository
           handle: runner
@@ -54,6 +63,6 @@ spec:
           spec:
             github: {name: treepos-config}
             config:
-              kind: repository_config
+              kind: ref/repo
               handle: config
-              spec: {github: {description: Config the sandbox's tree reads through refs}}
+              spec: {repo: treepos-config, path: .treepos/repo.yaml, at: {kind: revision/branch, spec: {name: main}}}
