@@ -23,7 +23,7 @@ spec:
       teams:
         - {kind: team, handle: platform, spec: {github: {name: platform, members: {kind: member_source/list, spec: {members: [owner]}}}}}
         - {kind: team, handle: devs, spec: {github: {name: devs, parent: platform, members: {kind: member_source/list, spec: {members: [owner]}}}}}
-        - {kind: team, handle: ops, spec: {github: {name: ops, description: Runs the platform (policy test), notification_setting: notifications_disabled, members: {kind: member_source/list, spec: {members: [owner]}}}}}
+        - {kind: team, handle: ops, spec: {github: {name: ops, description: Runs the platform, notification_setting: notifications_disabled, members: {kind: member_source/list, spec: {members: [owner]}}}}}
         - kind: ref/repo
           handle: qa
           spec: {repo: treepos-config, path: teams/qa.yaml, at: {kind: revision/branch, spec: {name: main}}}
@@ -63,14 +63,6 @@ spec:
           spec:
             github: {name: treepos-config}
             config:
-              kind: policy
-              handle: config-policy
-              spec:
-                rules:
-                  - handle: settings
-                    match: {kind: repository_config}
-                    writable: [github.description, github.has_wiki, github.delete_branch_on_merge]
-                child:
-                  kind: ref/repo
-                  handle: config
-                  spec: {repo: treepos-config, path: .treepos/repo.yaml, at: {kind: revision/branch, spec: {name: main}}}
+              kind: ref/repo
+              handle: config
+              spec: {repo: treepos-config, path: .treepos/repo.yaml, at: {kind: revision/branch, spec: {name: main}}}
