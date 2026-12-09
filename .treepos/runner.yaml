@@ -23,7 +23,6 @@ spec:
       teams:
         - {kind: team, handle: platform, spec: {github: {name: platform, members: {kind: member_source/list, spec: {members: [owner]}}}}}
         - {kind: team, handle: devs, spec: {github: {name: devs, parent: platform, members: {kind: member_source/list, spec: {members: [owner]}}}}}
-        - {kind: team, handle: oncall, spec: {github: {name: oncall, parent: ops}}}
         - {kind: team, handle: ops, spec: {github: {name: ops, description: Runs the platform, notification_setting: notifications_disabled, members: {kind: member_source/list, spec: {members: [owner]}}}}}
         - kind: ref/repo
           handle: qa
